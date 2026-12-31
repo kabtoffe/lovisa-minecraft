@@ -15,7 +15,7 @@ from the Finnish building register. `base/make_base.sh` regenerates it from curr
 ## 2. Add the blueprints
 
 `blueprints/queue/` holds everything built so far as plain block data: houses around the square, the
-church, schools, town hall, library, harbour, windmill, observation tower and more. The files are
+church, schools, town hall, library, harbour, the old dairy, Kappeli, windmill, observation tower and more. The files are
 numbered and **must be applied in order**, because later ones rebuild or tidy up earlier ones.
 
 Install the [build queue](queue/README.md) next to your Bedrock dedicated server, **back up your

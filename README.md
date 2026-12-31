@@ -33,11 +33,13 @@ ticking area from the server console first (`tickingarea add <x1> 0 <z1> <x2> 0 
 |---|---|---|---|
 | Town hall | `townhall.py preview` | `townhall.py build` | 575–660, 1030–1110 |
 | Buildings around the market square | `houses.py preview` | `houses.py build` | 505–765, 1020–1210 |
+| Church | `church.py preview` | `church.py build` | loads its own area |
 
-`houses.py verify` checks the placed blocks. The town hall spawns north of the town centre at about
+`church.py build` replaces any ticking areas on the server with its own. `houses.py verify` checks the placed blocks. The town hall spawns north of the town centre at about
 x 615, z 1068.
 
 ![Town hall](images/town-hall.png)
+![Church](images/church.png)
 ![Buildings around the square](images/square-north.png)
 
 The previews are rendered from the block lists, not screenshots. The designs are approximations made

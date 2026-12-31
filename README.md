@@ -14,36 +14,31 @@ from the Finnish building register. `base/make_base.sh` regenerates it from curr
 
 ## 2. Add the blueprints
 
-The blueprints are Python scripts that send `fill` commands to the console of a running Bedrock
-dedicated server in Docker (tested with `itzg/minecraft-bedrock-server`, with `stdin_open` and `tty`
-on). **Back up your world first: each blueprint clears the plot it builds on.**
+`blueprints/queue/` holds everything built so far as plain block data: houses around the square, the
+church, schools, town hall, library, harbour, windmill, observation tower and more. The files are
+numbered and **must be applied in order**, because later ones rebuild or tidy up earlier ones.
+
+Install the [build queue](queue/README.md) next to your Bedrock dedicated server, **back up your
+world** (every blueprint clears the plots it builds on), then:
 
 ```sh
-cd blueprints
-python3 -m venv .venv && .venv/bin/pip install pillow    # pillow is only for previews
-export MC_SSH=user@host      # leave unset if Docker runs on this machine
-export MC_CONTAINER=minecraft
+export BUILD_HOST=myserver                      # SSH name of the Docker host
+python3 queue/push.py blueprints/queue/*.json   # the worker builds them one at a time
+python3 queue/push.py status
 ```
 
-The server only executes commands in loaded chunks. Either stand next to the site in game, or add a
-ticking area from the server console first (`tickingarea add <x1> 0 <z1> <x2> 0 <z2> <name>`, at most
-100 chunks each).
+The worker loads the areas it needs, replacing any ticking areas on the server. Ground levels are
+fixed in the files and match this base map. The set has been checked against the world it was built
+in, but not yet replayed from start to finish on a fresh copy of the base map.
 
-| Blueprint | Preview | Build | Loaded area needed (x, z) |
-|---|---|---|---|
-| Town hall | `townhall.py preview` | `townhall.py build` | 575–660, 1030–1110 |
-| Buildings around the market square | `houses.py preview` | `houses.py build` | 505–765, 1020–1210 |
-| Church | `church.py preview` | `church.py build` | loads its own area |
-
-`church.py build` replaces any ticking areas on the server with its own. `houses.py verify` checks the placed blocks. The town hall spawns north of the town centre at about
-x 615, z 1068.
+The older Python scripts in `blueprints/` show how the first buildings were designed.
 
 ![Town hall](images/town-hall.png)
 ![Church](images/church.png)
 ![Buildings around the square](images/square-north.png)
 
 The previews are rendered from the block lists, not screenshots. The designs are approximations made
-from photos of the fronts; backs, sides and some buildings are guesses.
+from reference photos; unphotographed sides and some buildings are guesses.
 
 ## Sources and licences
 

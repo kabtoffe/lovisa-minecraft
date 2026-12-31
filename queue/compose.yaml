@@ -1,0 +1,20 @@
+# The Docker socket gives this container control of the Docker host: run only code you trust.
+services:
+  builder:
+    image: python:3-alpine
+    command: python3 -u /app/worker.py
+    user: "${BUILD_UID:-1000}:${BUILD_GID:-1000}"
+    group_add: ["${DOCKER_GID:?set DOCKER_GID to the gid of the docker group}"]
+    environment:
+      MC_CONTAINER: ${MC_CONTAINER:-minecraft}
+    volumes:
+      - ./worker.py:/app/worker.py:ro
+      - ./queue:/queue
+      - /var/run/docker.sock:/var/run/docker.sock
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    restart: unless-stopped

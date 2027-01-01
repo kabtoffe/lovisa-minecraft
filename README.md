@@ -40,6 +40,12 @@ The older Python scripts in `blueprints/` show how the first buildings were desi
 The previews are rendered from the block lists, not screenshots. The designs are approximations made
 from reference photos; unphotographed sides and some buildings are guesses.
 
+## Do the same for your town
+
+- [`queue/`](queue/README.md): builds blueprints on a Bedrock server, push and forget.
+- [`survey/`](survey/README.md): a phone page that collects photos with position and compass heading.
+- [`skill/photo-build/`](skill/photo-build/README.md): a Claude Code skill that turns those photos into buildings.
+
 ## Sources and licences
 
 The scripts are MIT licensed. The map data is not covered by that licence:

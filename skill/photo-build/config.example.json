@@ -1,0 +1,12 @@
+{
+  "bbox": [60.000, 24.000, 60.030, 24.060],
+  "size": [3300, 3340],
+  "host": "myserver",
+  "osm": "osm.json",
+  "declination": 10,
+  "inbox": "survey/data/inbox",
+  "queue_dir": "minecraft-builder/queue",
+  "ground_range": [-52, 20],
+  "aerial": null,
+  "aerial_px_per_block": 2
+}

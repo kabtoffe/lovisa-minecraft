@@ -1,0 +1,28 @@
+name: survey                   # override with COMPOSE_PROJECT_NAME
+services:
+  survey:
+    build: .
+    image: survey:local
+    container_name: ${SURVEY_NAME:-survey}
+    restart: unless-stopped
+    user: "${SURVEY_UID:-1000}:${SURVEY_GID:-1000}"   # owner of ./data, so you can read the inbox over SSH
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 100
+    ports:
+      - "${SURVEY_BIND:-127.0.0.1:8096}:8080"   # where your tunnel reaches it; never the open LAN
+    environment:
+      CF_TEAM_DOMAIN: ${CF_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
+    volumes:
+      - ./data:/data
+    healthcheck:                 # any HTTP answer is healthy; without a token it is 401 or 503
+      test: ["CMD", "python", "-c", "import urllib.request as u, urllib.error as e\ntry: u.urlopen('http://127.0.0.1:8080/', timeout=5)\nexcept e.HTTPError: pass"]
+      interval: 60s
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    logging:
+      options: {max-size: "5m", max-file: "3"}

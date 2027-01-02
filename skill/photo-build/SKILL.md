@@ -69,9 +69,11 @@ One part per building, each with its own ground.
   carpets need support or pop off. Fences don't join diagonally. An unknown id fails silently in game,
   so take the preview's magenta warning seriously.
 - **Scale:** lettering, carving and thin ironwork don't fit. Say so instead of faking it.
-- **Clearing** removes 35 blocks above every `clear` column, so don't reach into neighbours. But it must cover
-  what is being replaced: generated roofs overhang their walls by 2 to 4 blocks, and a one-block ring left
-  strips of roof floating all over town. An earlier hand design may also be wider than the map outline.
+- **Rebuild a wider area than the thing itself.** Clearing removes 35 blocks above every `clear` column. Before
+  rebuilding, look at what stands in the world several blocks around the spot, not only inside the map outline, and
+  clear the old version with a generous margin (about 5 blocks, more for bridges and other long structures).
+  Generated roofs overhang by 2 to 4 blocks, and a generated bridge was once left wrapped around its hand-built
+  replacement. Leave neighbouring buildings, terrain and other hand-built things out of the margin.
 - **Queue order matters.** Jobs run oldest first. A clean-up or clear job computed earlier can cut holes in a
   newer building if the order is changed, so don't jump the queue around one.
 - **Scripts that import the queue's `push` directly** need `BUILD_HOST`; importing `blueprint` first sets it.

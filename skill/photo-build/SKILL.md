@@ -83,6 +83,12 @@ One part per building, each with its own ground.
 The user's photos are reference only. Never publish them (no repo, issue or artifact). Designs of private
 homes are personal too: start the job NAME with `private-` and keep those files out of anything public.
 
+**Private houses get colours only.** Use the photos to paint the walls, roof, trim and plinth, and keep the shape
+the house already has (from the map and any measured roof). Copy its windows, doors, porches, chimneys and other
+details only when the user explicitly asks for that house to be built as it is. A batch yes ("go ahead") is not
+such a request, and neither is a photo on its own. If the house has no usable shape yet, give it a plain one from
+the map outline.
+
 ## Survey inbox
 
 Photos collected with the survey page (`survey/` in the same repo) carry position and compass heading.
@@ -106,4 +112,4 @@ Dozens of photos are too many to design one by one. What works:
 5. A building in a photo may already be hand-built. Preview the existing design and change only what the new
    photo contradicts.
 6. A building seen in photos but missing from the map gets a hand-traced polygon; say the size is approximate.
-7. Private homes go in their own `private-` job, separate from the town.
+7. Private homes go in their own `private-` job, separate from the town, with colours only (see Privacy).
